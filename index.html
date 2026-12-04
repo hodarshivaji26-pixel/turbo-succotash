@@ -1,1 +1,1866 @@
-<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Payment Gateway Developer Portal</title>\n  <style>\n    body { background:#121212; color:#e0e0e0; margin:0; padding:2rem; font-family:Arial, sans-serif; }\n    h1 { color:#00d9ff; border-bottom:1px solid #333; padding-bottom:0.5em; }\n    nav { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }\n    a { color:#7a9aff; text-decoration:none; }\n    a:hover { text-decoration:underline; }\n    section { margin-bottom:2rem; }\n    pre { background:#1e1e1e; color:#d4d4d4; padding:1rem; overflow-x:auto; }\n    code { font-family:monospace; }\n  </style>\n</head>\n<body>\n  <h1>Payment Gateway Developer Platform</h1>\n  <nav>\n    <a href=\"pages/overview.md\">Overview</a>\n    <a href=\"api-docs/endpoints.md\">API Docs</a>\n    <a href=\"sdk/index.md\">SDKs</a>\n    <a href=\"sandbox/guide.md\">Sandbox</a>\n    <a href=\"status/live-status.md\">Status</a>\n    <a href=\"pricing/plan.md\">Pricing</a>\n    <a href=\"snippets/selector.md\">Code Snippet Switcher</a>\n  </nav>\n\n  <section id=\"overview\"><h2>Overview</h2><p>This platform offers a unified developer experience for integrating payment gateways like Stripe and PagerDuty into applications.</p></section>\n\n  <section id=\"api-docs\"><h2>API Docs</h2><pre>\n# API Endpoints\n## Base URL\n```\nhttps://api.payments.example.com/v1\n```\n... (link to endpoints.md) \n</pre></section>\n\n  <!-- Simplified: just link to docs -->\n  <section id=\"api-docs\"><h2>API Docs</h2><p><a href=\"api-docs/endpoints.md\">Endpoints</a></p></section>\n\n  <section id=\"sdks\"><h2>SDKs</h2><p><a href=\"sdk/index.md\">Python, Node.js, Go SDKs</a></p></section>\n\n  <section id=\"sandbox\"><h2>Sandbox</h2><p><a href=\"sandbox/guide.md\">Free sandbox at https://sandbox.payments.example.com</a></p></section>\n\n  <section id=\"status\"><h2>Status</h2><p>- Stripe: healthy - PagerDuty: operational</p></section>\n\n  <section id=\"pricing\"><h2>Pricing</h2><table>\n| Tier | Cost | Features |\n|------|-------|---|\n| Free | $0 | ... |\n</table></p></section>\n\n  <section id=\"switcher\"><h2>Code Snippet Switcher</h2><ul>\n  <li><a href=\"snippets/selector.md\">Select language</a></li>\n  </ul></section>\n\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Gateway Developer Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-2: #0c1220;
+      --card: rgba(18, 27, 45, 0.78);
+      --card-solid: #101827;
+      --fg: #eef6ff;
+      --muted: #95a3b8;
+      --soft: #c6d4e7;
+      --accent: #00d9ff;
+      --accent-2: #6B3FE7;
+      --green: #3df2a6;
+      --yellow: #ffd166;
+      --red: #ff5c7a;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 24px 80px rgba(0, 217, 255, 0.14);
+      --radius: 26px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 217, 255, 0.16), transparent 34%),
+        radial-gradient(circle at 85% 5%, rgba(107, 63, 231, 0.22), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(61, 242, 166, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      z-index: -2;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .announcement {
+      width: 100%;
+      padding: 10px 18px;
+      text-align: center;
+      color: #061018;
+      background: linear-gradient(90deg, var(--accent), var(--green), var(--accent));
+      background-size: 200% 100%;
+      animation: shimmer 5s linear infinite;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 11, 18, .76);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-size: 20px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 38px rgba(0, 217, 255, .36);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,.8);
+      border-radius: 7px;
+      left: 10px;
+      top: 10px;
+      animation: pulseBox 2.4s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      color: var(--soft);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--fg);
+      background: rgba(255,255,255,.08);
+      transform: translateY(-1px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 17px;
+      color: var(--fg);
+      background: rgba(255,255,255,.06);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0,217,255,.5);
+      box-shadow: 0 14px 40px rgba(0,217,255,.16);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border: 0;
+      box-shadow: 0 18px 48px rgba(0, 217, 255, .2);
+    }
+
+    .btn-dark {
+      background: #07101c;
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 92px 22px;
+      position: relative;
+    }
+
+    .hero {
+      min-height: calc(100vh - 92px);
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 42px;
+      padding-top: 50px;
+      padding-bottom: 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(0,217,255,.24);
+      border-radius: 999px;
+      color: #bff5ff;
+      background: rgba(0,217,255,.07);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 22px var(--green);
+      animation: blink 1.6s infinite;
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -.045em;
+      line-height: 1.02;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 88px);
+      max-width: 780px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, #9eefff 42%, #ad96ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--soft);
+      font-size: 18px;
+      max-width: 620px;
+      margin: 22px 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .proof-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .proof-pill {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.045);
+      padding: 9px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-visual {
+      min-height: 545px;
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(2px);
+      opacity: .8;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb.one {
+      width: 112px;
+      height: 112px;
+      right: 12%;
+      top: 3%;
+      background: radial-gradient(circle, rgba(0,217,255,.8), rgba(0,217,255,0));
+    }
+
+    .orb.two {
+      width: 150px;
+      height: 150px;
+      left: 0;
+      bottom: 8%;
+      background: radial-gradient(circle, rgba(107,63,231,.74), rgba(107,63,231,0));
+      animation-delay: -2s;
+    }
+
+    .dashboard-card {
+      position: absolute;
+      inset: 38px 0 auto auto;
+      width: min(100%, 540px);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.035)),
+        rgba(12, 18, 32, .85);
+      backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: rotateY(-10deg) rotateX(5deg);
+      animation: cardDrift 7s ease-in-out infinite;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .traffic-lights span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .traffic-lights span:nth-child(1) { background: var(--red); }
+    .traffic-lights span:nth-child(2) { background: var(--yellow); }
+    .traffic-lights span:nth-child(3) { background: var(--green); }
+
+    .live-badge {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.045);
+      border-radius: 20px;
+      padding: 15px;
+      min-height: 112px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -44px auto;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: rgba(0,217,255,.12);
+    }
+
+    .metric small {
+      color: var(--muted);
+      display: block;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .metric strong {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      letter-spacing: -.04em;
+    }
+
+    .mini-chart {
+      height: 150px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(0,217,255,.08), transparent),
+        rgba(255,255,255,.035);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .bar {
+      position: absolute;
+      bottom: 18px;
+      width: 9%;
+      border-radius: 999px 999px 8px 8px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      animation: growBar 1.7s ease forwards;
+      transform-origin: bottom;
+      transform: scaleY(0);
+    }
+
+    .bar:nth-child(1) { left: 7%; height: 42%; animation-delay: .1s; }
+    .bar:nth-child(2) { left: 20%; height: 66%; animation-delay: .2s; }
+    .bar:nth-child(3) { left: 33%; height: 48%; animation-delay: .3s; }
+    .bar:nth-child(4) { left: 46%; height: 78%; animation-delay: .4s; }
+    .bar:nth-child(5) { left: 59%; height: 58%; animation-delay: .5s; }
+    .bar:nth-child(6) { left: 72%; height: 88%; animation-delay: .6s; }
+    .bar:nth-child(7) { left: 85%; height: 64%; animation-delay: .7s; }
+
+    .terminal {
+      border-radius: 22px;
+      border: 1px solid rgba(0,217,255,.2);
+      background: #06101b;
+      overflow: hidden;
+    }
+
+    .terminal-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      color: #d7f7ff;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .token-blue { color: #77dfff; }
+    .token-green { color: #81f5bd; }
+    .token-purple { color: #b29cff; }
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: var(--accent);
+      vertical-align: -3px;
+      animation: cursor 1s steps(2) infinite;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      max-width: 700px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      padding: 24px;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: .75s ease;
+    }
+
+    .feature-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,217,255,.34);
+      box-shadow: 0 24px 80px rgba(0,217,255,.1);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(0,217,255,.1);
+      border: 1px solid rgba(0,217,255,.2);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    .icon svg {
+      width: 25px;
+      height: 25px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .feature-card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+      padding: 18px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .step.active,
+    .step:hover {
+      border-color: rgba(0,217,255,.42);
+      background: rgba(0,217,255,.07);
+      transform: translateX(5px);
+    }
+
+    .step strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .code-panel {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(4,10,18,.86);
+      min-height: 480px;
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--soft);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border-color: transparent;
+    }
+
+    .code-output {
+      padding: 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: rgba(255,255,255,.045);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      transition: .25s ease;
+    }
+
+    .price-card.featured {
+      background:
+        radial-gradient(circle at top right, rgba(0,217,255,.22), transparent 38%),
+        rgba(255,255,255,.07);
+      border-color: rgba(0,217,255,.38);
+      transform: scale(1.03);
+    }
+
+    .price-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 60px rgba(0,217,255,.12);
+    }
+
+    .price-card.featured:hover {
+      transform: scale(1.03) translateY(-8px);
+    }
+
+    .plan-tag {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      color: var(--soft);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 48px;
+      letter-spacing: -.05em;
+      margin: 16px 0 8px;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-family: Inter, sans-serif;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .price-card ul {
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      color: var(--soft);
+    }
+
+    .price-card li {
+      display: flex;
+      gap: 9px;
+      align-items: start;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .status-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .status-card,
+    .api-table {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: rgba(255,255,255,.045);
+      overflow: hidden;
+    }
+
+    .status-card {
+      padding: 24px;
+    }
+
+    .status-big {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .status-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) 0 99.98%, rgba(255,255,255,.12) 99.98%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 34px rgba(61,242,166,.18);
+      animation: rotateSlow 8s linear infinite;
+    }
+
+    .status-ring::after {
+      content: "";
+      width: 48px;
+      height: 48px;
+      background: var(--card-solid);
+      border-radius: 50%;
+    }
+
+    .uptime h3 {
+      font-size: 36px;
+    }
+
+    .uptime p {
+      margin: 2px 0 0;
+      color: var(--muted);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      color: var(--soft);
+    }
+
+    .healthy {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 17px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--soft);
+      font-size: 14px;
+    }
+
+    th {
+      color: white;
+      background: rgba(255,255,255,.045);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .method {
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .sandbox {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+      border: 1px solid rgba(0,217,255,.22);
+      border-radius: 34px;
+      padding: 34px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0,217,255,.16), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(107,63,231,.18), transparent 32%),
+        rgba(255,255,255,.045);
+      overflow: hidden;
+    }
+
+    .sandbox h2 {
+      font-size: clamp(34px, 5vw, 56px);
+    }
+
+    .sandbox p {
+      color: var(--soft);
+      margin: 16px 0 24px;
+    }
+
+    .payment-card {
+      width: min(100%, 420px);
+      margin-left: auto;
+      border-radius: 28px;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(0,217,255,.22), rgba(107,63,231,.28)),
+        #101827;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 28px 90px rgba(0,0,0,.38);
+      transform: rotate(-3deg);
+      animation: paymentFloat 5.5s ease-in-out infinite;
+    }
+
+    .chip {
+      width: 54px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffe29a, #bd8b27);
+      margin-bottom: 52px;
+    }
+
+    .card-number {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 25px;
+      letter-spacing: .12em;
+      margin-bottom: 28px;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,.72);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      padding: 19px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      color: var(--muted);
+      padding: 0 20px;
+      transition: .35s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 150px;
+      padding: 0 20px 19px;
+    }
+
+    .faq-item .plus {
+      transition: .25s ease;
+    }
+
+    .faq-item.open .plus {
+      transform: rotate(45deg);
+    }
+
+    .cta-band {
+      text-align: center;
+      border: 1px solid rgba(0,217,255,.22);
+      border-radius: 36px;
+      padding: 58px 26px;
+      background:
+        linear-gradient(135deg, rgba(0,217,255,.14), rgba(107,63,231,.16)),
+        rgba(255,255,255,.045);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-band h2 {
+      font-size: clamp(36px, 6vw, 64px);
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+
+    .cta-band p {
+      max-width: 620px;
+      margin: 0 auto 26px;
+      color: var(--soft);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(3,7,13,.62);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 42px 22px;
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    footer p, footer a {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer h4 {
+      margin: 0 0 12px;
+      color: white;
+    }
+
+    .footer-col {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .reveal {
+      transform: translateY(28px);
+      opacity: 0;
+      transition: .8s ease;
+    }
+
+    .reveal.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% 0; }
+    }
+
+    @keyframes blink {
+      50% { opacity: .35; transform: scale(.8); }
+    }
+
+    @keyframes pulseBox {
+      50% { transform: scale(.78) rotate(8deg); opacity: .72; }
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-22px) translateX(12px); }
+    }
+
+    @keyframes cardDrift {
+      50% { transform: rotateY(-5deg) rotateX(2deg) translateY(-12px); }
+    }
+
+    @keyframes paymentFloat {
+      50% { transform: rotate(2deg) translateY(-14px); }
+    }
+
+    @keyframes growBar {
+      to { transform: scaleY(1); }
+    }
+
+    @keyframes cursor {
+      50% { opacity: 0; }
+    }
+
+    @keyframes rotateSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .steps,
+      .status-wrap,
+      .sandbox {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 46px;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .dashboard-card {
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        transform: none;
+      }
+
+      .cards,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.featured,
+      .price-card.featured:hover {
+        transform: none;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 14px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .announcement {
+        font-size: 12px;
+      }
+
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .navbar.open .nav-links,
+      .navbar.open .nav-actions {
+        display: flex;
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        background: rgba(8,13,22,.96);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+      }
+
+      .navbar.open .nav-links {
+        top: 75px;
+        padding: 14px;
+        border-radius: 22px 22px 0 0;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .navbar.open .nav-actions {
+        top: 344px;
+        padding: 14px;
+        border-radius: 0 0 22px 22px;
+        flex-direction: column;
+      }
+
+      .nav-actions .btn {
+        width: 100%;
+      }
+
+      .section {
+        padding: 62px 18px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero-visual {
+        min-height: 480px;
+      }
+
+      .dashboard-card {
+        width: 100%;
+        border-radius: 24px;
+      }
+
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        min-height: auto;
+      }
+
+      .pricing-grid {
+        gap: 14px;
+      }
+
+      .sandbox {
+        padding: 24px;
+      }
+
+      .card-number {
+        font-size: 19px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .feature-card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div class="announcement">
+    Sandbox v3 is live: test cards, webhooks, refunds and payout simulations in one workspace.
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="PayGrid home">
+        <span class="brand-mark"></span>
+        <span>PayGrid Dev</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#api">API Docs</a>
+        <a href="#sdks">SDKs</a>
+        <a href="#sandbox">Sandbox</a>
+        <a href="#status">Status</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="#api">View Docs</a>
+        <a class="btn btn-primary" href="#sandbox">Start Sandbox</a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section hero">
+      <div class="hero-copy reveal visible">
+        <div class="eyebrow"><span class="dot"></span> Developer-first payment infrastructure</div>
+        <h1>Accept payments with APIs that feel fast, clear and production-ready.</h1>
+        <p>
+          Build checkout, subscriptions, refunds, payment links and webhook workflows with clean documentation, test cards and SDKs for modern teams.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#api">Explore API Docs</a>
+          <a class="btn" href="#sandbox">Run a Test Payment</a>
+        </div>
+        <div class="proof-row">
+          <span class="proof-pill">99.98% placeholder uptime</span>
+          <span class="proof-pill">Node, Python, PHP and cURL SDKs</span>
+          <span class="proof-pill">PCI-ready architecture placeholder</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Animated payment dashboard">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+
+        <div class="dashboard-card">
+          <div class="card-top">
+            <div class="traffic-lights"><span></span><span></span><span></span></div>
+            <div class="live-badge"><span class="dot"></span> Live Gateway</div>
+          </div>
+
+          <div class="card-body">
+            <div class="metric-grid">
+              <div class="metric">
+                <small>Success rate</small>
+                <strong><span class="counter" data-target="98.7">0</span>%</strong>
+              </div>
+              <div class="metric">
+                <small>Avg latency</small>
+                <strong><span class="counter" data-target="142">0</span>ms</strong>
+              </div>
+              <div class="metric">
+                <small>Transactions</small>
+                <strong><span class="counter" data-target="284">0</span>k</strong>
+              </div>
+            </div>
+
+            <div class="mini-chart" aria-hidden="true">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+
+            <div class="terminal">
+              <div class="terminal-head">
+                <span>checkout.session.create</span>
+                <span>200 OK</span>
+              </div>
+              <pre><code><span class="token-purple">await</span> paygrid.checkout.create({
+  amount: <span class="token-green">4999</span>,
+  currency: <span class="token-blue">"INR"</span>,
+  customer: <span class="token-blue">"cus_8f92"</span>,
+  webhook: <span class="token-blue">"/payment/success"</span>
+})<span class="cursor"></span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section-head reveal">
+        <h2>Everything a payment team needs before launch.</h2>
+        <p>From checkout creation to reconciliation, the portal gives developers one place to build, test and monitor payment flows.</p>
+      </div>
+
+      <div class="cards">
+        <article class="feature-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M7 11h10M9 15h6M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+          </div>
+          <h3>Clear API docs</h3>
+          <p>Readable endpoints, parameters, response examples and error states for payment, refund, subscription and webhook flows.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 4l-4 16"/></svg>
+          </div>
+          <h3>Copy-ready snippets</h3>
+          <p>Switch between cURL, JavaScript, Python and PHP without leaving the documentation page.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M3 12h3M18 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <h3>Live status</h3>
+          <p>Track gateway uptime, latency, webhook delivery and incident notices from a single operational dashboard.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="api">
+      <div class="section-head reveal">
+        <h2>API docs with an animated code switcher.</h2>
+        <p>Choose an endpoint, switch languages and copy clean integration examples for your backend.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step-list">
+          <button class="step active" data-code="checkout">
+            <strong>1. Create checkout session</strong>
+            <span>Generate a hosted payment page or embedded checkout token.</span>
+          </button>
+          <button class="step" data-code="verify">
+            <strong>2. Verify payment</strong>
+            <span>Confirm payment status before fulfilling an order.</span>
+          </button>
+          <button class="step" data-code="refund">
+            <strong>3. Issue refund</strong>
+            <span>Send full or partial refunds with reason codes.</span>
+          </button>
+          <button class="step" data-code="webhook">
+            <strong>4. Listen to webhook</strong>
+            <span>Receive reliable payment and settlement events.</span>
+          </button>
+        </div>
+
+        <div class="code-panel">
+          <div class="tabs">
+            <button class="tab active" data-lang="curl">cURL</button>
+            <button class="tab" data-lang="js">JavaScript</button>
+            <button class="tab" data-lang="python">Python</button>
+            <button class="tab" data-lang="php">PHP</button>
+          </div>
+          <pre class="code-output" id="codeOutput"><code></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sdks">
+      <div class="section-head reveal">
+        <h2>SDKs for teams that ship in different stacks.</h2>
+        <p>Install the SDK, authenticate once and start creating payment sessions, refunds and subscriptions.</p>
+      </div>
+
+      <div class="api-table reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>SDK</th>
+              <th>Install</th>
+              <th>Best for</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="method">Node.js</td>
+              <td>npm install paygrid</td>
+              <td>Express, Next.js, serverless functions</td>
+              <td class="healthy">Stable</td>
+            </tr>
+            <tr>
+              <td class="method">Python</td>
+              <td>pip install paygrid</td>
+              <td>Django, Flask, FastAPI</td>
+              <td class="healthy">Stable</td>
+            </tr>
+            <tr>
+              <td class="method">PHP</td>
+              <td>composer require paygrid/sdk</td>
+              <td>Laravel, WordPress, custom PHP</td>
+              <td class="healthy">Stable</td>
+            </tr>
+            <tr>
+              <td class="method">REST API</td>
+              <td>Bearer API key</td>
+              <td>Any backend or low-code platform</td>
+              <td class="healthy">Stable</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="sandbox">
+      <div class="sandbox reveal">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Sandbox mode</div>
+          <h2>Simulate real payment flows before touching production.</h2>
+          <p>
+            Test successful payments, failed cards, 3DS, refunds, duplicate attempts and delayed webhook events using predefined test cards.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#api">Open Test Console</a>
+            <a class="btn" href="#status">View Gateway Status</a>
+          </div>
+        </div>
+
+        <div class="payment-card" aria-label="Animated test payment card">
+          <div class="chip"></div>
+          <div class="card-number">4242 4242 4242 4242</div>
+          <div class="card-foot">
+            <span>Test User</span>
+            <span>12/30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="section-head reveal">
+        <h2>Live operational view for payment teams.</h2>
+        <p>Use this section for uptime, latency and incident updates. Replace placeholder metrics with your live values when connected.</p>
+      </div>
+
+      <div class="status-wrap">
+        <div class="status-card reveal">
+          <div class="status-big">
+            <div class="status-ring"></div>
+            <div class="uptime">
+              <h3><span class="counter" data-target="99.98">0</span>%</h3>
+              <p>Placeholder uptime this month</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span>Payment API</span>
+            <span class="healthy">Operational</span>
+          </div>
+          <div class="service-row">
+            <span>Webhook Delivery</span>
+            <span class="healthy">Operational</span>
+          </div>
+          <div class="service-row">
+            <span>Dashboard</span>
+            <span class="healthy">Operational</span>
+          </div>
+          <div class="service-row">
+            <span>Settlement Reports</span>
+            <span class="healthy">Operational</span>
+          </div>
+        </div>
+
+        <div class="api-table reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Endpoint</th>
+                <th>Method</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>/v1/checkout/session</td>
+                <td class="method">POST</td>
+                <td>142ms</td>
+              </tr>
+              <tr>
+                <td>/v1/payments/:id</td>
+                <td class="method">GET</td>
+                <td>88ms</td>
+              </tr>
+              <tr>
+                <td>/v1/refunds</td>
+                <td class="method">POST</td>
+                <td>156ms</td>
+              </tr>
+              <tr>
+                <td>/v1/webhooks</td>
+                <td class="method">POST</td>
+                <td>104ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-head reveal">
+        <h2>Pricing that scales from testing to production.</h2>
+        <p>These are placeholder plans. Replace fees, limits and features with your gateway’s actual pricing.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card reveal">
+          <span class="plan-tag">Sandbox</span>
+          <h3>Build</h3>
+          <div class="price">₹0 <span>/ month</span></div>
+          <p style="color: var(--muted);">For developers validating payment flows.</p>
+          <ul>
+            <li><span class="check">✓</span> Unlimited test payments</li>
+            <li><span class="check">✓</span> Test cards and webhooks</li>
+            <li><span class="check">✓</span> Community support</li>
+          </ul>
+          <a class="btn" href="#sandbox">Start testing</a>
+        </article>
+
+        <article class="price-card featured reveal">
+          <span class="plan-tag">Most teams</span>
+          <h3>Launch</h3>
+          <div class="price">2.0% <span>/ transaction placeholder</span></div>
+          <p style="color: var(--muted);">For production apps accepting real payments.</p>
+          <ul>
+            <li><span class="check">✓</span> Payment links and hosted checkout</li>
+            <li><span class="check">✓</span> Refunds and subscriptions</li>
+            <li><span class="check">✓</span> Email support</li>
+          </ul>
+          <a class="btn btn-primary" href="#api">View integration</a>
+        </article>
+
+        <article class="price-card reveal">
+          <span class="plan-tag">Custom</span>
+          <h3>Scale</h3>
+          <div class="price">Custom <span>/ volume pricing</span></div>
+          <p style="color: var(--muted);">For platforms, marketplaces and high-volume merchants.</p>
+          <ul>
+            <li><span class="check">✓</span> Custom routing rules</li>
+            <li><span class="check">✓</span> Dedicated support</li>
+            <li><span class="check">✓</span> Advanced settlement reports</li>
+          </ul>
+          <a class="btn" href="#faq">Talk to sales</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head reveal" style="display:block;text-align:center;">
+        <h2 style="margin:0 auto;">Questions developers ask before going live.</h2>
+        <p style="margin:16px auto 0;">Use these FAQs for your docs, onboarding page or gateway help centre.</p>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq-item open">
+          <button class="faq-q">Can I test payments without a real card? <span class="plus">+</span></button>
+          <div class="faq-a">Yes. Use sandbox test cards to simulate successful payments, declines, authentication challenges and refunds.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you support webhooks? <span class="plus">+</span></button>
+          <div class="faq-a">Yes. Configure webhook endpoints for payment success, failure, refund processed, dispute created and subscription events.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Which SDKs are available? <span class="plus">+</span></button>
+          <div class="faq-a">The page includes placeholders for Node.js, Python, PHP and direct REST API usage. Add more SDKs if your platform supports them.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can this be connected to real API data? <span class="plus">+</span></button>
+          <div class="faq-a">Yes. The static metrics can be replaced with live data from your backend, status API or documentation CMS.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-band reveal">
+        <h2>Ready to turn your docs into a developer experience?</h2>
+        <p>Use this animated page as your homepage, developer portal landing page or sandbox onboarding screen.</p>
+        <div class="hero-actions" style="justify-content:center;margin-bottom:0;">
+          <a class="btn btn-primary" href="#api">Start with the API</a>
+          <a class="btn" href="#pricing">Compare plans</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark"></span>
+          <span>PayGrid Dev</span>
+        </a>
+        <p>Animated developer portal template for payment gateway APIs, SDKs, sandbox testing and status monitoring.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#overview">Overview</a>
+        <a href="#api">API Docs</a>
+        <a href="#sdks">SDKs</a>
+        <a href="#sandbox">Sandbox</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Developers</h4>
+        <a href="#api">Endpoints</a>
+        <a href="#status">Status</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Security</a>
+        <a href="#">Compliance</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const menuBtn = document.getElementById("menuBtn");
+
+    menuBtn.addEventListener("click", () => {
+      navbar.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a, .nav-actions a").forEach(link => {
+      link.addEventListener("click", () => navbar.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+
+          if (entry.target.classList.contains("counter")) {
+            animateCounter(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".reveal, .feature-card, .counter").forEach((el) => {
+      observer.observe(el);
+    });
+
+    function animateCounter(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = "true";
+
+      const target = parseFloat(el.dataset.target);
+      const isDecimal = String(el.dataset.target).includes(".");
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = target * eased;
+        el.textContent = isDecimal ? value.toFixed(2) : Math.round(value);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    const snippets = {
+      checkout: {
+        curl: `curl -X POST https://api.paygrid.example/v1/checkout/session \\
+  -H "Authorization: Bearer sk_test_xxxxx" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "amount": 4999,
+    "currency": "INR",
+    "customer_id": "cus_8f92",
+    "success_url": "https://example.com/success"
+  }'`,
+        js: `import PayGrid from "paygrid";
+
+const paygrid = new PayGrid("sk_test_xxxxx");
+
+const session = await paygrid.checkout.create({
+  amount: 4999,
+  currency: "INR",
+  customerId: "cus_8f92",
+  successUrl: "https://example.com/success"
+});
+
+console.log(session.url);`,
+        python: `from paygrid import PayGrid
+
+paygrid = PayGrid("sk_test_xxxxx")
+
+session = paygrid.checkout.create(
+    amount=4999,
+    currency="INR",
+    customer_id="cus_8f92",
+    success_url="https://example.com/success"
+)
+
+print(session.url)`,
+        php: `<?php
+$paygrid = new PayGrid\\Client("sk_test_xxxxx");
+
+$session = $paygrid->checkout->create([
+  "amount" => 4999,
+  "currency" => "INR",
+  "customer_id" => "cus_8f92",
+  "success_url" => "https://example.com/success"
+]);
+
+echo $session->url;
+?>`
+      },
+      verify: {
+        curl: `curl https://api.paygrid.example/v1/payments/pay_93Kda \\
+  -H "Authorization: Bearer sk_test_xxxxx"`,
+        js: `const payment = await paygrid.payments.retrieve("pay_93Kda");
+
+if (payment.status === "succeeded") {
+  fulfillOrder(payment.orderId);
+}`,
+        python: `payment = paygrid.payments.retrieve("pay_93Kda")
+
+if payment.status == "succeeded":
+    fulfill_order(payment.order_id)`,
+        php: `<?php
+$payment = $paygrid->payments->retrieve("pay_93Kda");
+
+if ($payment->status === "succeeded") {
+  fulfillOrder($payment->order_id);
+}
+?>`
+      },
+      refund: {
+        curl: `curl -X POST https://api.paygrid.example/v1/refunds \\
+  -H "Authorization: Bearer sk_test_xxxxx" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "payment_id": "pay_93Kda",
+    "amount": 1200,
+    "reason": "customer_request"
+  }'`,
+        js: `const refund = await paygrid.refunds.create({
+  paymentId: "pay_93Kda",
+  amount: 1200,
+  reason: "customer_request"
+});`,
+        python: `refund = paygrid.refunds.create(
+    payment_id="pay_93Kda",
+    amount=1200,
+    reason="customer_request"
+)`,
+        php: `<?php
+$refund = $paygrid->refunds->create([
+  "payment_id" => "pay_93Kda",
+  "amount" => 1200,
+  "reason" => "customer_request"
+]);
+?>`
+      },
+      webhook: {
+        curl: `curl -X POST https://yourapp.example/webhooks/paygrid \\
+  -H "PayGrid-Signature: t=123,v1=signature" \\
+  -d '{"event":"payment.succeeded"}'`,
+        js: `app.post("/webhooks/paygrid", express.raw({ type: "application/json" }), (req, res) => {
+  const event = paygrid.webhooks.verify(req.body, req.headers["paygrid-signature"]);
+
+  if (event.type === "payment.succeeded") {
+    markOrderPaid(event.data.orderId);
+  }
+
+  res.sendStatus(200);
+});`,
+        python: `@app.post("/webhooks/paygrid")
+def paygrid_webhook():
+    event = paygrid.webhooks.verify(
+        request.data,
+        request.headers.get("PayGrid-Signature")
+    )
+
+    if event.type == "payment.succeeded":
+        mark_order_paid(event.data.order_id)
+
+    return "", 200`,
+        php: `<?php
+$payload = file_get_contents("php://input");
+$signature = $_SERVER["HTTP_PAYGRID_SIGNATURE"];
+
+$event = $paygrid->webhooks->verify($payload, $signature);
+
+if ($event->type === "payment.succeeded") {
+  markOrderPaid($event->data->order_id);
+}
+
+http_response_code(200);
+?>`
+      }
+    };
+
+    let currentStep = "checkout";
+    let currentLang = "curl";
+
+    const output = document.querySelector("#codeOutput code");
+
+    function renderCode() {
+      output.style.opacity = 0;
+      output.style.transform = "translateY(8px)";
+
+      setTimeout(() => {
+        output.textContent = snippets[currentStep][currentLang];
+        output.style.opacity = 1;
+        output.style.transform = "translateY(0)";
+      }, 160);
+    }
+
+    output.style.transition = ".25s ease";
+    renderCode();
+
+    document.querySelectorAll(".step").forEach(step => {
+      step.addEventListener("click", () => {
+        document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+        step.classList.add("active");
+        currentStep = step.dataset.code;
+        renderCode();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentLang = tab.dataset.lang;
+        renderCode();
+      });
+    });
+
+    document.querySelectorAll(".faq-q").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        item.classList.toggle("open");
+      });
+    });
+
+    document.addEventListener("mousemove", (event) => {
+      const card = document.querySelector(".dashboard-card");
+      if (!card || window.innerWidth < 980) return;
+
+      const x = (event.clientX / window.innerWidth - 0.5) * 10;
+      const y = (event.clientY / window.innerHeight - 0.5) * -8;
+      card.style.transform = `rotateY(${x - 8}deg) rotateX(${y + 4}deg)`;
+    });
+
+    document.addEventListener("mouseleave", () => {
+      const card = document.querySelector(".dashboard-card");
+      if (card) card.style.transform = "";
+    });
+  </script>
+</body>
+</html>
